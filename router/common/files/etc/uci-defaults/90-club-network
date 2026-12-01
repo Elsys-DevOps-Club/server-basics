@@ -1,0 +1,20 @@
+uci -q batch <<'EOF'
+set system.@system[0].hostname='devops-club'
+set system.@system[0].zonename='Europe/Sofia'
+set system.@system[0].timezone='EET-2EEST,M3.5.0/3,M10.5.0/4'
+
+set network.lan.ipaddr='192.168.67.1'
+set network.lan.netmask='255.255.255.0'
+set network.lan.ip6assign='64'
+
+set network.wan.auto='0'
+delete network.wan6
+del_list firewall.@zone[1].network='wan6'
+
+set dhcp.lan.ra='server'
+set dhcp.lan.dhcpv6='server'
+set dhcp.lan.ra_default='0'
+EOF
+
+uci commit
+exit 0
