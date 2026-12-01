@@ -2,7 +2,7 @@
 set -o errexit -o nounset -o pipefail
 
 ROUTER_DIR=$(dirname "$(realpath "$0")")
-SECRETS_FILE=$(realpath --canonicalize-missing "$ROUTER_DIR/../secrets/router.env")
+ENV_FILE=$ROUTER_DIR/.env
 UCI_DEFAULTS=$ROUTER_DIR/common/files/etc/uci-defaults/90-club-network
 KNOWN_HOSTS=$ROUTER_DIR/.known_hosts
 KEY_CHECK_PORT=2222
@@ -17,7 +17,7 @@ require() {
 	local name=$1
 	local value=$2
 	if [[ -z $value ]]; then
-		die "$name is not set in $SECRETS_FILE"
+		die "$name is not set in $ENV_FILE"
 	fi
 }
 
@@ -46,10 +46,10 @@ key_login_works() {
 	return "$result"
 }
 
-if [[ ! -f $SECRETS_FILE ]]; then
-	die "$SECRETS_FILE is missing, copy secrets.example/router.env and fill it in"
+if [[ ! -f $ENV_FILE ]]; then
+	die "$ENV_FILE is missing, copy $ROUTER_DIR/.env.example to it and fill it in"
 fi
-source "$SECRETS_FILE"
+source "$ENV_FILE"
 
 require SSH_KEY "${SSH_KEY:-}"
 require WIFI_SSID "${WIFI_SSID:-}"

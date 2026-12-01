@@ -1,4 +1,4 @@
-secrets/
+.env
 router/.known_hosts
 router/.cache/
 router/build/
