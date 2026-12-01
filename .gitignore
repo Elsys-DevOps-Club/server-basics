@@ -1,0 +1,5 @@
+secrets/
+router/.known_hosts
+router/.cache/
+router/build/
+router/out/
