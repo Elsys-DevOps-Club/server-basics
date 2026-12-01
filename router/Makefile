@@ -2,7 +2,8 @@ DEVICE ?= zbt-wr8305rt
 include devices/$(DEVICE)/device.mk
 
 RELEASE   ?= 22.03.7
-MIRROR    ?= https://downloads.openwrt.org/releases/$(RELEASE)/targets/$(TARGET)/$(SUBTARGET)
+MIRROR    ?= https://archive.openwrt.org
+TARGET_URL := $(MIRROR)/releases/$(RELEASE)/targets/$(TARGET)/$(SUBTARGET)
 IB_NAME   := openwrt-imagebuilder-$(RELEASE)-$(TARGET)-$(SUBTARGET).Linux-x86_64
 IB_TAR    := $(IB_NAME).tar.xz
 
@@ -26,9 +27,10 @@ image: $(CACHE)/$(IB_NAME)/.ok
 
 $(CACHE)/$(IB_NAME)/.ok:
 	mkdir -p $(CACHE)
-	cd $(CACHE) && curl -fsSLO $(MIRROR)/$(IB_TAR)
+	cd $(CACHE) && curl -fsSLO $(TARGET_URL)/$(IB_TAR)
 	grep -F " *$(IB_TAR)" imagebuilder.sha256 | (cd $(CACHE) && sha256sum -c -)
 	tar -C $(CACHE) -xf $(CACHE)/$(IB_TAR)
+	sed --in-place 's|https://downloads.openwrt.org|$(MIRROR)|' $(CACHE)/$(IB_NAME)/repositories.conf
 	touch $@
 
 provision:
