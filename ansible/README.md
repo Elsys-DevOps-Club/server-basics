@@ -20,6 +20,12 @@ ansible-playbook site.yml --ask-vault-pass
 
 `doas` asks for the password via `become_ask_pass`.
 
+Packages need internet. Without it (the meetup room), skip them:
+
+```sh
+ansible-playbook site.yml --ask-vault-pass --skip-tags packages
+```
+
 ## Bootstrap (fresh install)
 
 Needs `python3` and `opendoas` on the host, installed as root:

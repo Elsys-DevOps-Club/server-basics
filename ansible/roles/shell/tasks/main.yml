@@ -10,6 +10,7 @@
       - ncdu
       - ncurses-term
     state: present
+  tags: packages
 
 - name: fish as default shell for new accounts
   ansible.builtin.lineinfile:
