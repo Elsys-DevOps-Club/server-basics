@@ -6,6 +6,7 @@
       - lsof
       - procps
       - nano
+      - sl
     state: present
   tags: packages
 
@@ -59,3 +60,8 @@
     group: root
     mode: "0644"
     directory_mode: "0755"
+
+- name: The real sl replaced the sl page
+  ansible.builtin.file:
+    path: /srv/pages/train.html
+    state: absent
