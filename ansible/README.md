@@ -35,3 +35,4 @@ echo 'permit persist kiril as root' > /etc/doas.conf && chmod 0400 /etc/doas.con
 - The stable-privacy sysctl takes effect after a reboot.
 - Club users are `tux01`…`tux25` (`club_users` in `host_vars/m700/vars.yml`). They share the password from the vault; a run resets it if someone changed it.
 - Homes are `0755`: everyone can read their neighbour's files, nobody can write them.
+- Every user slice (admin included) is capped at 150 tasks and 512M RAM without swap (`/etc/systemd/system/user-.slice.d/`).

@@ -18,3 +18,16 @@
     state: directory
     mode: "0755"
   loop: "{{ club_users }}"
+
+- name: Per-user slice limits directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/user-.slice.d
+    state: directory
+    mode: "0755"
+
+- name: Per-user slice limits
+  ansible.builtin.copy:
+    src: 50-club-limits.conf
+    dest: /etc/systemd/system/user-.slice.d/50-club-limits.conf
+    mode: "0644"
+  notify: Reload systemd
