@@ -1,6 +1,6 @@
 # m700 — Ansible
 
-Debian 13 home server. Run from the laptop over IPv6 link-local (`m700` alias in `~/.ssh/config`).
+Debian 13 home server. Run from the laptop over IPv6 link-local (`thinkcentre` alias in `~/.ssh/config`).
 
 ## Setup
 
