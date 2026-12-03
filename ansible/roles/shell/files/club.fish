@@ -18,7 +18,7 @@ if test "$LC_CTYPE" = UTF-8
     set -e LC_CTYPE
 end
 
-if status is-interactive
+if status is-interactive; and not contains club (id --groups --name | string split " ")
     abbr -a ls 'eza --group-directories-first'
     abbr -a ll 'eza -l --git --group-directories-first'
     abbr -a tree 'eza --tree'
