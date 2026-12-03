@@ -1,0 +1,4 @@
+net.ipv6.conf.default.addr_gen_mode = 2
+net.ipv6.conf.default.stable_secret = {{ ipv6_stable_secret }}
+net.ipv6.conf.{{ lan_iface }}.addr_gen_mode = 2
+net.ipv6.conf.{{ lan_iface }}.stable_secret = {{ ipv6_stable_secret }}

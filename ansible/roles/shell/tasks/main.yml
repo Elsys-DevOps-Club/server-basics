@@ -1,0 +1,42 @@
+- name: Install shell and tools
+  ansible.builtin.apt:
+    name:
+      - fish
+      - btop
+      - bat
+      - eza
+      - fzf
+      - tealdeer
+      - ncdu
+      - ncurses-term
+    state: present
+
+- name: fish as default shell for new accounts
+  ansible.builtin.lineinfile:
+    path: /etc/default/useradd
+    regexp: '^#?\s*SHELL='
+    line: SHELL=/usr/bin/fish
+
+- name: System-wide fish config
+  ansible.builtin.copy:
+    src: club.fish
+    dest: /etc/fish/conf.d/club.fish
+    mode: "0644"
+
+- name: MOTD
+  ansible.builtin.copy:
+    src: motd
+    dest: /etc/motd
+    mode: "0644"
+
+- name: btop config dir in skel
+  ansible.builtin.file:
+    path: /etc/skel/.config/btop
+    state: directory
+    mode: "0755"
+
+- name: btop with block graphs (no braille) for new users
+  ansible.builtin.copy:
+    content: "graph_symbol = \"block\"\n"
+    dest: /etc/skel/.config/btop/btop.conf
+    mode: "0644"

@@ -1,0 +1,10 @@
+# Copy to vault.yml, fill in, then: ansible-vault encrypt host_vars/m700/vault.yml
+
+# od -An -N16 -tx2 /dev/urandom | tr -s ' ' ':' | sed 's/^://'
+# Use the value already on the server (sysctl net.ipv6.conf.default.stable_secret)
+# to keep the current link-local address.
+ipv6_stable_secret: "xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx"
+
+# mkpasswd --method=yescrypt
+# Temporary password for new club users; they must change it on first login.
+club_initial_password_hash: "$y$..."

@@ -1,0 +1,6 @@
+all:
+  hosts:
+    m700:
+      # Host alias from ~/.ssh/config (IPv6 link-local, stable-privacy)
+      ansible_host: m700
+      ansible_user: kiril

@@ -1,0 +1,7 @@
+- name: Configure m700
+  hosts: m700
+  roles:
+    - base
+    - ssh
+    - shell
+    - club

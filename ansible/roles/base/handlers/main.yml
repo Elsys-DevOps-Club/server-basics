@@ -1,0 +1,3 @@
+- name: Reconfigure GRUB
+  ansible.builtin.command: dpkg-reconfigure -f noninteractive grub-efi-amd64
+  changed_when: true

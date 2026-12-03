@@ -1,0 +1,43 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    name:
+      - locales
+      - opendoas
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configure doas
+  ansible.builtin.template:
+    src: doas.conf.j2
+    dest: /etc/doas.conf
+    owner: root
+    group: root
+    mode: "0400"
+    validate: doas -C %s
+
+- name: Generate locales
+  community.general.locale_gen:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ locales }}"
+
+- name: Set default locale
+  ansible.builtin.copy:
+    content: "LANG={{ default_locale }}\n"
+    dest: /etc/default/locale
+    mode: "0644"
+
+- name: Stable-privacy IPv6 addresses (link-local included); takes effect after reboot
+  ansible.builtin.template:
+    src: 40-ipv6-stable-privacy.conf.j2
+    dest: /etc/sysctl.d/40-ipv6-stable-privacy.conf
+    mode: "0600"
+
+- name: Also install GRUB to the EFI removable media path (survives NVRAM wipes)
+  ansible.builtin.debconf:
+    name: grub-efi-amd64
+    question: grub2/force_efi_extra_removable
+    value: "true"
+    vtype: boolean
+  notify: Reconfigure GRUB

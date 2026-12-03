@@ -1,0 +1,13 @@
+admin_user: kiril
+admin_ssh_pubkey: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+
+# Wired interface on the server (ip -br a)
+lan_iface: enp0s31f6
+
+locales:
+  - en_US.UTF-8
+  - bg_BG.UTF-8
+default_locale: en_US.UTF-8
+
+club_users:
+  - name: ivan
