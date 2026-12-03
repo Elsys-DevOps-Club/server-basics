@@ -1,3 +1,13 @@
+- name: Workshop tools
+  ansible.builtin.apt:
+    name:
+      - python3
+      - iproute2
+      - lsof
+      - procps
+      - nano
+    state: present
+
 - name: club group
   ansible.builtin.group:
     name: club
