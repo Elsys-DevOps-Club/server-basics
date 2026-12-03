@@ -30,6 +30,11 @@
     dest: /etc/motd
     mode: "0644"
 
+- name: No kernel line in the motd
+  ansible.builtin.file:
+    path: /etc/update-motd.d/10-uname
+    mode: "0644"
+
 - name: btop config dir in skel
   ansible.builtin.file:
     path: /etc/skel/.config/btop

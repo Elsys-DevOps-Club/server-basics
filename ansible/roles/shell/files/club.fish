@@ -7,10 +7,10 @@ function fish_greeting
     or set server (hostname)
     string match --quiet '*:*' -- $server
     and set server "[$server]"
-    echo "Welcome, $USER."
-    echo "Your port is $port."
-    echo "Try:  cp /srv/pages/wall.html index.html && python3 -m http.server $port"
-    echo "Then open http://$server:$port from a browser."
+    echo "Hi $USER! Your port is $port."
+    echo "  cp /srv/pages/wall.html index.html"
+    echo "  python3 -m http.server $port"
+    echo "  browser: http://$server:$port"
 end
 
 # macOS Terminal sometimes sends LC_CTYPE=UTF-8, which isn't a valid locale
