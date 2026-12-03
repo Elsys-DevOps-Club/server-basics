@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the living page</title>
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --dim:#8b949e; --accent:#58a6ff; --green:#3fb950; --card:#161b22; --border:#30363d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace; line-height:1.6; display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:2rem 1rem; }
+  a.back { align-self:flex-start; color:var(--dim); text-decoration:none; font-size:.85rem; margin-bottom:1.5rem; }
+  a.back:hover { color:var(--accent); }
+  .wrap { max-width:56ch; width:100%; text-align:center; }
+  .clock { font-size:clamp(2.6rem,14vw,6rem); color:var(--green); letter-spacing:.06em; margin:1rem 0 .3rem; font-variant-numeric:tabular-nums; }
+  .date { color:var(--dim); font-size:1.1rem; margin-bottom:.5rem; }
+  .ticks { color:var(--dim); font-size:.9rem; }
+  button { font-family:inherit; font-size:.9rem; background:var(--card); color:var(--accent); border:1px solid var(--border); border-radius:8px; padding:.55rem 1rem; cursor:pointer; margin-top:2.5rem; }
+  button:hover { border-color:var(--accent); }
+  .exp { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.2rem; margin-top:1rem; color:var(--dim); font-size:.92rem; text-align:left; display:none; }
+  .exp.show { display:block; }
+  .exp strong { color:var(--fg); }
+  code { background:#21262d; padding:.1rem .35rem; border-radius:4px; color:var(--accent); }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; back</a>
+  <div class="wrap">
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="date" id="date">&nbsp;</div>
+    <div class="ticks">this page has redrawn itself <span id="n">0</span> times since you opened it</div>
+
+    <button onclick="document.getElementById('e').classList.toggle('show')">who is updating this?</button>
+    <div class="exp" id="e">
+      Not the server. <code>python3 -m http.server</code> handed this file over once and forgot about it. It cannot push you a new time every second.
+      <br><br>
+      The clock moves because this page carries a small program that runs <strong>inside your browser</strong>. Open the page source and look for <code>setInterval</code> and <code>new Date()</code>. That is JavaScript, running on your machine, redrawing the clock once a second.
+      <br><br>
+      This is the line between a <strong>static file</strong> the server sends as is, and a <strong>living page</strong> that does work after it arrives. Every other page in this folder sits still. This one does not. That difference is most of what a backend is for, and it is a good place to start asking questions.
+    </div>
+  </div>
+
+  <script>
+    var n = 0;
+    function tick() {
+      var d = new Date();
+      var p = function(x){ return String(x).padStart(2,'0'); };
+      document.getElementById('clock').textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+      document.getElementById('date').textContent = d.toDateString();
+      n++;
+      document.getElementById('n').textContent = n;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

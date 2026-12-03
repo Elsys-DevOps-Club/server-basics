@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>game of life</title>
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --dim:#8b949e; --accent:#58a6ff; --green:#3fb950; --card:#161b22; --border:#30363d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace; line-height:1.6; display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:1.5rem 1rem; }
+  a.back { align-self:flex-start; color:var(--dim); text-decoration:none; font-size:.85rem; margin-bottom:1rem; }
+  a.back:hover { color:var(--accent); }
+  h1 { font-size:clamp(1.3rem,4vw,1.8rem); color:var(--accent); margin:0 0 .3rem; }
+  .hint { color:var(--dim); font-size:.85rem; margin:0 0 1rem; text-align:center; max-width:46ch; }
+  canvas { border:1px solid var(--border); border-radius:8px; background:#010409; image-rendering:pixelated; touch-action:none; max-width:100%; }
+  .controls { display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center; margin-top:1rem; }
+  button { font-family:inherit; font-size:.88rem; background:var(--card); color:var(--accent); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  .stat { color:var(--dim); font-size:.85rem; margin-top:.8rem; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; back</a>
+  <h1>Conway's Game of Life</h1>
+  <p class="hint">Four rules decide if a cell lives or dies, based only on its neighbours. Click to draw. Watch what grows.</p>
+  <canvas id="c" width="480" height="360"></canvas>
+  <div class="controls">
+    <button id="play">pause</button>
+    <button id="step">step</button>
+    <button id="rand">randomize</button>
+    <button id="clear">clear</button>
+  </div>
+  <div class="stat">generation <span id="gen">0</span> &middot; alive <span id="alive">0</span></div>
+
+  <script>
+    var cv = document.getElementById('c'), ctx = cv.getContext('2d');
+    var CELL = 8, COLS = cv.width/CELL, ROWS = cv.height/CELL;
+    var grid, running = true, gen = 0;
+
+    function empty(){ var g=[]; for(var y=0;y<ROWS;y++){ g.push(new Array(COLS).fill(0)); } return g; }
+    function randomize(){ gen=0; grid=empty(); for(var y=0;y<ROWS;y++) for(var x=0;x<COLS;x++) grid[y][x]=Math.random()<0.28?1:0; draw(); }
+
+    function neighbours(x,y){
+      var s=0;
+      for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){
+        if(dx===0&&dy===0) continue;
+        var nx=(x+dx+COLS)%COLS, ny=(y+dy+ROWS)%ROWS;
+        s+=grid[ny][nx];
+      }
+      return s;
+    }
+    function stepGrid(){
+      var ng=empty(), count=0;
+      for(var y=0;y<ROWS;y++) for(var x=0;x<COLS;x++){
+        var n=neighbours(x,y);
+        if(grid[y][x]) ng[y][x]=(n===2||n===3)?1:0;
+        else ng[y][x]=(n===3)?1:0;
+        count+=ng[y][x];
+      }
+      grid=ng; gen++;
+      document.getElementById('gen').textContent=gen;
+      document.getElementById('alive').textContent=count;
+    }
+    function draw(){
+      ctx.fillStyle='#010409'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.fillStyle='#3fb950';
+      var count=0;
+      for(var y=0;y<ROWS;y++) for(var x=0;x<COLS;x++){
+        if(grid[y][x]){ ctx.fillRect(x*CELL+1,y*CELL+1,CELL-1,CELL-1); count++; }
+      }
+      document.getElementById('alive').textContent=count;
+    }
+
+    function loop(){ if(running){ stepGrid(); draw(); } setTimeout(loop,90); }
+
+    function toggleCell(e){
+      var r=cv.getBoundingClientRect();
+      var px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+      var py=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+      var x=Math.floor(px/ (r.width/COLS)), y=Math.floor(py/(r.height/ROWS));
+      if(x>=0&&x<COLS&&y>=0&&y<ROWS){ grid[y][x]=grid[y][x]?0:1; draw(); }
+    }
+    cv.addEventListener('click',toggleCell);
+    cv.addEventListener('touchstart',function(e){ e.preventDefault(); toggleCell(e); });
+
+    document.getElementById('play').onclick=function(){ running=!running; this.textContent=running?'pause':'play'; };
+    document.getElementById('step').onclick=function(){ running=false; document.getElementById('play').textContent='play'; stepGrid(); draw(); };
+    document.getElementById('rand').onclick=randomize;
+    document.getElementById('clear').onclick=function(){ grid=empty(); gen=0; document.getElementById('gen').textContent=0; draw(); };
+
+    randomize();
+    loop();
+  </script>
+</body>
+</html>

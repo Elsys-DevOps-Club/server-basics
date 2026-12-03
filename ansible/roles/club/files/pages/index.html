@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>your server is alive</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --card: #161b22;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .prompt { color: var(--green); }
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    margin: 0.4rem 0 0.2rem;
+    text-align: center;
+  }
+  .sub { color: var(--dim); text-align: center; margin: 0 0 2rem; max-width: 40ch; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 760px;
+  }
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  a.card .t { color: var(--accent); font-weight: 600; }
+  a.card .d { color: var(--dim); font-size: .85rem; margin-top: .3rem; }
+  footer { color: var(--dim); font-size: .8rem; margin-top: 2.5rem; text-align: center; }
+  code { background: #21262d; padding: .1rem .35rem; border-radius: 4px; color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="prompt">tux@m700:~$ python3 -m http.server</div>
+  <h1>Your server is alive.</h1>
+  <p class="sub">This is a file. Your server is handing it to a browser. Pick one.</p>
+
+  <div class="grid">
+    <a class="card" href="wall.html"><span class="t">The Wall</span><div class="d">things that are quietly true</div></a>
+    <a class="card" href="toilet.html"><span class="t">Three engineers</span><div class="d">a joke that needs no logo</div></a>
+    <a class="card" href="localhost.html"><span class="t">127.0.0.1</span><div class="d">there is no place like it</div></a>
+    <a class="card" href="works.html"><span class="t">Works on my machine</span><div class="d">the oldest excuse in computing</div></a>
+    <a class="card" href="chmod.html"><span class="t">chmod 777</span><div class="d">and pray</div></a>
+    <a class="card" href="dns.html"><span class="t">It is always DNS</span><div class="d">it is never not DNS</div></a>
+    <a class="card" href="clock.html"><span class="t">The living page</span><div class="d">a page that will not sit still</div></a>
+    <a class="card" href="life.html"><span class="t">Game of Life</span><div class="d">cells that live and die</div></a>
+    <a class="card" href="train.html"><span class="t">sl</span><div class="d">the punishment for a typo</div></a>
+  </div>
+
+  <footer>
+    DevOps club &middot; replace this <code>index.html</code> with your own and refresh
+  </footer>
+</body>
+</html>

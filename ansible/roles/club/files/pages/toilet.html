@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three engineers</title>
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --dim:#8b949e; --accent:#58a6ff; --green:#3fb950; --card:#161b22; --border:#30363d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-monospace,"Cascadia Code","Fira Code",Menlo,Consolas,monospace; line-height:1.65; display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:2rem 1rem; }
+  a.back { align-self:flex-start; color:var(--dim); text-decoration:none; font-size:.85rem; margin-bottom:1.5rem; }
+  a.back:hover { color:var(--accent); }
+  .wrap { max-width: 56ch; width:100%; }
+  h1 { font-size: clamp(1.4rem,4vw,2rem); color:var(--accent); margin:0 0 1.5rem; }
+  p { margin: 0 0 1.1rem; }
+  .who { color:var(--green); font-weight:600; }
+  .punch { font-size:1.15rem; color:var(--fg); border-left:3px solid var(--accent); padding-left:1rem; margin-top:1.5rem; }
+  button { font-family:inherit; font-size:.9rem; background:var(--card); color:var(--accent); border:1px solid var(--border); border-radius:8px; padding:.55rem 1rem; cursor:pointer; margin-top:2rem; }
+  button:hover { border-color:var(--accent); }
+  .exp { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.2rem; margin-top:1rem; color:var(--dim); font-size:.92rem; display:none; }
+  .exp.show { display:block; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; back</a>
+  <div class="wrap">
+    <h1>Three engineers in a mall bathroom</h1>
+    <p>A Microsoft engineer, an Intel engineer and a Linux programmer walk into the bathroom of a shopping mall.</p>
+    <p>The <span class="who">Microsoft</span> engineer finishes first. He washes his hands with a mountain of soap, floods them under a torrent of water, and dries them with a thick stack of paper towels. He announces: "At Microsoft, everything we do, we do thoroughly."</p>
+    <p>The <span class="who">Intel</span> engineer washes with a few drops of water, a hint of soap, and the corner of a single towel. He says: "At Intel, we also do everything well, but we optimize it to the limit."</p>
+    <p class="punch">The <span class="who">Linux</span> programmer walks straight past both of them without washing, looks back and says: "The rest of us on Linux, we just never get our hands dirty in the first place."</p>
+
+    <button onclick="document.getElementById('e').classList.toggle('show')">why is this funny?</button>
+    <div class="exp" id="e">
+      The joke plays on three real cultures. Microsoft got a reputation for software that does a lot and uses a lot to do it. Intel built its name on squeezing the most work out of every watt and every cycle. And the Linux crowd likes to believe its tools are clean by design, so the mess never happens. Nobody here is right. That is the point.
+    </div>
+  </div>
+</body>
+</html>

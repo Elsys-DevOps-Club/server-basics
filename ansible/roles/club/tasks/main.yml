@@ -42,3 +42,20 @@
     dest: /etc/systemd/system/user-.slice.d/50-club-limits.conf
     mode: "0644"
   notify: Reload systemd
+
+- name: Pages directory
+  ansible.builtin.file:
+    path: /srv/pages
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Pages
+  ansible.builtin.copy:
+    src: pages/
+    dest: /srv/pages/
+    owner: root
+    group: root
+    mode: "0644"
+    directory_mode: "0755"
