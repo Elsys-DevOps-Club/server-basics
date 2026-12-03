@@ -33,5 +33,5 @@ echo 'permit persist kiril as root' > /etc/doas.conf && chmod 0400 /etc/doas.con
 ## Notes
 
 - The stable-privacy sysctl takes effect after a reboot.
-- New club users get the temporary password from the vault and must change it on first login.
-- Add a club member: append to `club_users` in `host_vars/m700/vars.yml`, then run the playbook.
+- Club users are `tux01`…`tux25` (`club_users` in `host_vars/m700/vars.yml`). They share the password from the vault; a run resets it if someone changed it.
+- Homes are `0755`: everyone can read their neighbour's files, nobody can write them.

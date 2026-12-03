@@ -6,5 +6,5 @@
 ipv6_stable_secret: "xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx"
 
 # mkpasswd --method=yescrypt
-# Temporary password for new club users; they must change it on first login.
-club_initial_password_hash: "$y$..."
+# Shared password for every tuxNN, announced in the room.
+club_password_hash: "$y$..."

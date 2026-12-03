@@ -2,22 +2,19 @@
   ansible.builtin.group:
     name: club
 
-- name: Collect existing users
-  ansible.builtin.getent:
-    database: passwd
-
 - name: Club users
   ansible.builtin.user:
-    name: "{{ item.name }}"
+    name: "{{ item }}"
     groups: club
     append: true
     shell: /usr/bin/fish
-    password: "{{ club_initial_password_hash }}"
-    update_password: on_create
+    password: "{{ club_password_hash }}"
+    update_password: always
   loop: "{{ club_users }}"
 
-- name: Force password change on first login (new users only)
-  ansible.builtin.command: chage -d 0 {{ item.name }}
+- name: Club homes readable by everyone
+  ansible.builtin.file:
+    path: /home/{{ item }}
+    state: directory
+    mode: "0755"
   loop: "{{ club_users }}"
-  when: item.name not in ansible_facts.getent_passwd
-  changed_when: true

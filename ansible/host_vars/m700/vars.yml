@@ -9,5 +9,4 @@ locales:
   - bg_BG.UTF-8
 default_locale: en_US.UTF-8
 
-club_users:
-  - name: ivan
+club_users: "{{ query('ansible.builtin.sequence', 'start=1 end=25 format=tux%02d') }}"
