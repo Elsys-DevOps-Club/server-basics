@@ -3,3 +3,4 @@ router/.known_hosts
 router/.cache/
 router/build/
 router/out/
+ansible/host_vars/*/vault.yml
