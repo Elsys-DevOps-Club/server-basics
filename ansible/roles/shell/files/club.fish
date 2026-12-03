@@ -13,6 +13,17 @@ function fish_greeting
     echo "  browser: http://$server:$port"
 end
 
+function fish_prompt
+    set_color --bold green
+    echo -n $USER@(prompt_hostname)
+    set_color normal
+    echo -n :
+    set_color --bold blue
+    echo -n (prompt_pwd --dir-length 0)
+    set_color normal
+    echo -n '$ '
+end
+
 # macOS Terminal sometimes sends LC_CTYPE=UTF-8, which isn't a valid locale
 if test "$LC_CTYPE" = UTF-8
     set -e LC_CTYPE
