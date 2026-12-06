@@ -3,7 +3,6 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-22.03.7-00B5E2?logo=openwrt&logoColor=white)
 ![Target](https://img.shields.io/badge/target-ramips%2Fmt7620-00B5E2?logo=openwrt&logoColor=white)
 ![Device](https://img.shields.io/badge/device-ZBT--WR8305RT-00B5E2?logo=openwrt&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-blue)
 
 Тук се build-ва OpenWrt image-ът за рутера, като мрежовата конфигурация е вградена в него и се прилага сама при първото му пускане.
 
