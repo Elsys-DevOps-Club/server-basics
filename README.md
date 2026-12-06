@@ -4,8 +4,8 @@
 
 ---
 
-[![router](https://github.com/Elsys-DevOps-Club/server-basics/actions/workflows/router.yml/badge.svg)](https://github.com/Elsys-DevOps-Club/server-basics/actions/workflows/router.yml)
-[![router-v1.0.0](https://img.shields.io/badge/router-v1.0.0-326CE5?style=flat&labelColor=0B1220)](https://github.com/Elsys-DevOps-Club/server-basics/releases/tag/router-v1.0.0)
+[![router](https://github.com/Elsys-DevOps-Club/what-happens-on-a-server/actions/workflows/router.yml/badge.svg)](https://github.com/Elsys-DevOps-Club/what-happens-on-a-server/actions/workflows/router.yml)
+[![router-v1.0.0](https://img.shields.io/badge/router-v1.0.0-326CE5?style=flat&labelColor=0B1220)](https://github.com/Elsys-DevOps-Club/what-happens-on-a-server/releases/tag/router-v1.0.0)
 ![OpenWrt 22.03.7](https://img.shields.io/badge/OpenWrt-22.03.7-326CE5?style=flat&logo=openwrt&logoColor=white&labelColor=0B1220)
 ![Debian 13](https://img.shields.io/badge/Debian-13-326CE5?style=flat&logo=debian&logoColor=white&labelColor=0B1220)
 ![Ansible](https://img.shields.io/badge/Ansible-0B1220?style=flat&logo=ansible&logoColor=white)
